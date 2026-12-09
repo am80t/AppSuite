@@ -1,7 +1,7 @@
 {
   "name": "Web App Suite",
   "short_name": "App Suite",
-  "description": "Directory and quick-starter guide for 15 private, browser-only web apps across Scouting, Education, Life, and Special Needs.",
+  "description": "Directory and quick-starter guide for 16 private, browser-only web apps across Special Needs, Scouting, Education, and Life.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
