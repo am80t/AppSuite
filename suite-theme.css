@@ -61,6 +61,20 @@ footer {
   border-top: 2px solid #f1e4d1 !important;
   color: #4b5563 !important;
 }
+
+/* Secondary teal buttons & warm amber badges */
+.btn-secondary,
+main button.bg-teal-500,
+main button.bg-emerald-600 {
+  background-color: var(--aw-secondary) !important;
+  color: #0f172a !important;
+  border-radius: 12px !important;
+}
+.badge,
+main span.rounded-full {
+  background-color: #fef3c7 !important;
+  color: #92400e !important;
+}
 @media print {
   body, #preview-panel { background: #fff !important; }
   main .bg-white, section.bg-white, .card { box-shadow: none !important; }
