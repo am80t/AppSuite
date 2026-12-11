@@ -95,6 +95,8 @@
     }
     .btn-coral:hover { background: var(--primary-dark); }
   </style>
+  <link rel="stylesheet" href="https://am80t.github.io/AppSuite/suite-theme.css" />
+  <script defer src="https://am80t.github.io/AppSuite/suite-shell.js"></script>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -160,62 +162,6 @@
     </div>
   </footer>
 
-
-  <!-- Floating Bottom-Left Feedback Bubble -->
-  <button type="button" onclick="openFeedbackModal()" class="fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-bold shadow-lg border border-slate-700 transition hover:scale-105 cursor-pointer">
-    <i data-lucide="message-circle" class="w-4 h-4 text-teal-400"></i>
-    <span>Feedback</span>
-  </button>
-
-  <!-- Feedback / Question Modal -->
-  <div id="feedback-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-3.5">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <h3 class="font-extrabold text-base text-slate-900">Send Feedback or Ask a Question</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Share ideas, bug reports, or parent feedback for any app in the suite.</p>
-        </div>
-        <button type="button" onclick="closeFeedbackModal()" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer" title="Close">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label for="fb-type" class="block text-[11px] font-semibold text-slate-600 mb-1">Type</label>
-          <select id="fb-type" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-slate-900">
-            <option value="Feedback / Idea">Feedback / Idea</option>
-            <option value="Question">Question</option>
-            <option value="Bug / Issue">Bug / Issue</option>
-          </select>
-        </div>
-        <div>
-          <label for="fb-app" class="block text-[11px] font-semibold text-slate-600 mb-1">Which App?</label>
-          <select id="fb-app" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-slate-900"></select>
-        </div>
-      </div>
-
-      <div>
-        <label for="fb-msg" class="block text-[11px] font-semibold text-slate-600 mb-1">Your Feedback or Question</label>
-        <textarea id="fb-msg" rows="4" placeholder="What worked well, what confused you, or what feature would help?" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-slate-900"></textarea>
-      </div>
-
-      <div>
-        <label for="fb-from" class="block text-[11px] font-semibold text-slate-600 mb-1">Your Name / Contact (Optional)</label>
-        <input id="fb-from" type="text" placeholder="e.g., First name or email" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-slate-900" />
-      </div>
-
-      <div class="flex flex-col sm:flex-row gap-2 pt-1">
-        <button type="button" onclick="submitGitHubIssue()" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
-          <i data-lucide="send" class="w-3.5 h-3.5"></i> Send Email
-        </button>
-        <button type="button" onclick="copyFeedback()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
-          <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Text
-        </button>
-      </div>
-      <p id="fb-status" class="text-[11px] text-emerald-700 font-semibold hidden"></p>
-    </div>
-  </div>
 
   <script>
     const APPS = [
@@ -695,66 +641,6 @@
       if (window.lucide) lucide.createIcons();
     }
 
-
-    function populateFeedbackApps() {
-      const sel = document.getElementById('fb-app');
-      if (!sel) return;
-      sel.innerHTML = '<option value="AppSuite (General)">AppSuite (General)</option>' +
-        APPS.map(a => `<option value="${a.name}">${a.name}</option>`).join('');
-    }
-    function openFeedbackModal() {
-      populateFeedbackApps();
-      const m = document.getElementById('feedback-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-      document.getElementById('fb-status').classList.add('hidden');
-      if (window.lucide) lucide.createIcons();
-    }
-    function closeFeedbackModal() {
-      const m = document.getElementById('feedback-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-    function buildFeedbackPayload() {
-      const type = document.getElementById('fb-type').value;
-      const app = document.getElementById('fb-app').value;
-      const msg = document.getElementById('fb-msg').value.trim();
-      const from = document.getElementById('fb-from').value.trim();
-      const title = `[${type}] ${app}`;
-      const body = [msg || '(No message entered)', '', '---', 'App: ' + app, 'Type: ' + type, from ? 'From: ' + from : ''].filter((v, i) => i < 5 || v).join('\n');
-      return { title, body, msg };
-    }
-    function showFbStatus(text, isErr) {
-      const el = document.getElementById('fb-status');
-      el.textContent = text;
-      el.className = `text-[11px] font-semibold ${isErr ? 'text-rose-600' : 'text-emerald-700'}`;
-      el.classList.remove('hidden');
-    }
-    function submitGitHubIssue() {
-      const { title, body, msg } = buildFeedbackPayload();
-      if (!msg) { showFbStatus('Please enter a message first.', true); return; }
-      const a = document.createElement('a');
-      a.href = `mailto:anirbanmaiti@yahoo.com?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
-      a.target = '_top';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      showFbStatus('Opened pre-filled email draft!', false);
-    }
-    function copyFeedback() {
-      const { title, body, msg } = buildFeedbackPayload();
-      if (!msg) { showFbStatus('Please enter a message first.', true); return; }
-      const full = `${title}
-
-${body}`;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(full).then(() => showFbStatus('Copied feedback to clipboard!', false)).catch(() => {
-          showFbStatus('Select and copy your message above.', true);
-        });
-      } else {
-        showFbStatus('Select and copy your message above.', true);
-      }
-    }
 
     renderTabs();
     renderApps();
