@@ -96,16 +96,6 @@
     .btn-coral:hover { background: var(--primary-dark); }
   </style>
 </head>
-
-<script src="https://am80t.github.io/AppSuite/suite-shell.js" defer></script>  
-  
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PHV7ZMNS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-  
 <body class="min-h-screen flex flex-col">
 
   <!-- Hero Header (OdysseySpark Warm Style) -->
@@ -217,7 +207,7 @@
 
       <div class="flex flex-col sm:flex-row gap-2 pt-1">
         <button type="button" onclick="submitGitHubIssue()" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
-          <i data-lucide="send" class="w-3.5 h-3.5"></i> Submit on GitHub
+          <i data-lucide="send" class="w-3.5 h-3.5"></i> Send Email
         </button>
         <button type="button" onclick="copyFeedback()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
           <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Text
@@ -743,9 +733,13 @@
     function submitGitHubIssue() {
       const { title, body, msg } = buildFeedbackPayload();
       if (!msg) { showFbStatus('Please enter a message first.', true); return; }
-      const url = `https://github.com/am80t/AppSuite/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
-      window.open(url, '_blank', 'noopener');
-      showFbStatus('Opened pre-filled feedback form on GitHub!', false);
+      const a = document.createElement('a');
+      a.href = `mailto:anirbanmaiti@yahoo.com?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+      a.target = '_top';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showFbStatus('Opened pre-filled email draft!', false);
     }
     function copyFeedback() {
       const { title, body, msg } = buildFeedbackPayload();

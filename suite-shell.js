@@ -1,21 +1,5 @@
 /* Shared Feedback Shell for am80t Web Apps */
 (function () {
-
-  /* Shared Feedback & GA4 Analytics Shell for am80t Web Apps */
-(function () {
-  var appPath = (window.location.pathname.split('/').filter(Boolean)[0]) || 'AppSuite';
-  var gaId = 'G-08EBC8G0PL'; // <-- Replace with your GA4 Measurement ID
-  if (!window.gtag) {
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    var gs = document.createElement('script');
-    gs.async = true;
-    gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
-    document.head.appendChild(gs);
-    window.gtag('js', new Date());
-    window.gtag('config', gaId, { app_name: appPath });
-  }
-  
   if (document.getElementById('aw-fb-btn') || document.getElementById('feedback-fab') || document.getElementById('feedback-modal')) {
     return; // App already has its own feedback widget
   }
@@ -46,16 +30,16 @@
   document.getElementById('aw-shell-close').onclick = function () { modal.style.display = 'none'; };
   document.getElementById('aw-shell-cancel').onclick = function () { modal.style.display = 'none'; };
   document.getElementById('aw-shell-send').onclick = function () {
-  var t = document.getElementById('aw-shell-type').value;
-  var m = (document.getElementById('aw-shell-msg').value || '').trim();
-  if (!m) return;
-  var subject = '[' + t + '] ' + repoName;
-  var a = document.createElement('a');
-  a.href = 'mailto:anirbanmaiti@yahoo.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(m);
-  a.target = '_top';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  modal.style.display = 'none';
-};
+    var t = document.getElementById('aw-shell-type').value;
+    var m = (document.getElementById('aw-shell-msg').value || '').trim();
+    if (!m) return;
+    var subject = '[' + t + '] ' + repoName;
+    var a = document.createElement('a');
+    a.href = 'mailto:anirbanmaiti@yahoo.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(m);
+    a.target = '_top';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    modal.style.display = 'none';
+  };
 })();
